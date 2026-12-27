@@ -34,19 +34,25 @@ export async function POST(req: Request) {
         email,
         password: hashedPassword,
       },
+      select: {
+        id: true,
+        name: true,
+        email: true,
+        role: true,
+        createdAt: true,
+      },
     });
 
     return NextResponse.json({
       success: true,
       user,
     });
-
   } catch (error) {
-    console.error(error);
+    console.error("Registration error:", error);
 
     return NextResponse.json(
       { error: "Server error" },
       { status: 500 }
     );
   }
-} 
+}
